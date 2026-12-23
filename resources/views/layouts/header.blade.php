@@ -1,44 +1,32 @@
-<nav class="main-header navbar navbar-expand navbar-dark navbar-light">
-    <ul class="navbar-nav ">
-    <li class="nav-item">
-    <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fa fa-bars" aria-hidden="true"></i>
-    </a>
-    </li>
-    <li class="nav-item d-none d-sm-inline-block">
-    <a href="/" class="nav-link"><h4>ស្នងការដ្ឋាននគរបាលខេត្តកំពង់ឆ្នាំង</h4></a>
-    </li>
-    {{-- <li class="nav-item d-none d-sm-inline-block">
-    <a href="#" class="nav-link">Contact</a>
-    </li> --}}
-
-        
-    </ul>
-    <ul class="navbar-nav ml-auto">
-        <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <!-- User icon for small screens -->
-                <i class="fa fa-user-circle d-sm-down-none" aria-hidden="true"></i>
-                <!-- User icon for medium screens -->
-                <i class="fa fa-user-circle fa-2x d-md-none" aria-hidden="true"></i>
-                <!-- User's full name -->
-                <span class="ml-1 d-sm-down-none">Admin</span>
+<nav class="main-header navbar navbar-expand app-header">
+    <ul class="navbar-nav align-items-center">
+        <li class="nav-item">
+            <a class="nav-link app-menu-toggle" data-widget="pushmenu" href="#" role="button" aria-label="បើក/បិទម៉ឺនុយ">
+                <i class="fas fa-bars"></i>
             </a>
-            <!-- Dropdown menu content -->
-            <div class="dropdown-menu dropdown-menu-right">
-                <!-- Logout link -->
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="{{ route('home') }}" class="nav-link app-header-title">
+                ស្នងការដ្ឋាននគរបាលខេត្តកំពង់ឆ្នាំង
+            </a>
+        </li>
+    </ul>
+
+    <ul class="navbar-nav ml-auto align-items-center">
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle app-user-menu" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <span class="app-user-avatar"><i class="fas fa-user"></i></span>
+                <span class="ml-2 d-none d-md-inline">Admin</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right app-user-dropdown">
                 <a href="#" class="dropdown-item">
-                    <i class="fa fa-key"></i> ប្តូរពាក្យសម្ងាត់
+                    <i class="fas fa-key mr-2"></i> ប្តូរពាក្យសម្ងាត់
                 </a>
-                <a href="#" class="dropdown-item"
-                    {{-- onclick="event.preventDefault(); document.getElementById('logout-form').submit();" --}}
-                >
-                    <i class="fa fa-sign-out"></i> ចាកចេញ
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item text-danger">
+                    <i class="fas fa-sign-out-alt mr-2"></i> ចាកចេញ
                 </a>
-                <!-- Logout form -->
-                <form id="logout-form" action="#" method="POST" style="display: none;">
-                    {{-- {{ csrf_field() }} --}}
-                </form>
             </div>
         </li>
     </ul>
-    </nav>
+</nav>

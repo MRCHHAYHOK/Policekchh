@@ -1,8 +1,12 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
+use App\Models\Commissioner;
+
+
+
 
 class CommissionerController extends Controller
 {
@@ -36,7 +40,28 @@ class CommissionerController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validator = Validator::make($request->all(), [
+            'name' => 'required',
+            'gender' => 'required',
+            'dob' => 'required|date',
+            'lavels' => 'nullable|string',
+            'position' => 'nullable|string',
+            'created_at' => 'nullable|date',
+            'photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $photoPath = null;
+        if ($request->hasFile('photo')) {
+            $photoPath = $request->file('photo')->store('photos', 'public');
+        }
+        
+        return redirect()->back()->with('success', 'Commissioner added!');
     }
 
     /**
@@ -83,6 +108,9 @@ class CommissionerController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $commissioner = Commissioner::findOrFail($id);
+        $commissioner->delete();
+    
+        return redirect()->route('commissioner.index')->with('success', 'Item deleted successfully.');
     }
 }

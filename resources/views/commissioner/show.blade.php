@@ -1,99 +1,75 @@
 @include('layouts.master')
-<div class="content-wrapper" style="min-height: 185px;">
+
+<div class="content-wrapper officer-form-page">
   <div class="content-header">
     <div class="container-fluid">
-      <div class="row mb-2">
-        <div class="col-sm-6">
-          <h1 class="m-0">កែប្រែទិន្នន័យថ្មី</h1>
-        </div>
-      </div>
+      <h1 class="m-0 officer-form-title">ព័ត៌មានថ្នាក់ស្នងការ</h1>
+      <div class="officer-form-subtitle">ព័ត៌មានលម្អិតនៃមន្ត្រីថ្នាក់ស្នងការ</div>
     </div>
   </div>
 
-  <div class="container-fluid">
-    <div class="card">
-      <div class="card-body">
-        <div class="row">
-          <div class="col-6">
-            <form>
-              <div class="form-group">
-                <label for="disabledTextInput">គោត្តនាម.នាម </label>
-                <input type="text" class="form-control"  id="disabledInput" name="disabledInput" aria-describedby="disabledTextInput"disabled readonly
-                  value="កេត សាវឿន">
-              </div>
-              <div class="form-group">
-                <label for="exampleInputEmail1">ភេទ</label>
-                <select class="form-select form-control" id="inputGroupSelect02">
-                  <option selected>ប្រុស</option>
-                  <option value="ប្រុស">ប្រុស</option>
-                  <option value="2">ស្រី</option>
-    
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="disabledTextInput">លេខទូរស័ព្ទ </label>
-                <input type="text" class="form-control"  id="disabledInput" name="disabledInput" aria-describedby="disabledTextInput" disabled readonly
-                  value="0908778976">
-              </div>
-              <div class="form-group">
-                <label for="exampleInputPassword1">ឆ្នាំកំណើត</label>
-                <input type="date" class="form-control" id="" placeholder="1994-02-21" value="2004-02-05">
-              </div>
-              <div class="form-group">
-                <label for="exampleInputPassword1">ឆ្នាំចូលបម្រើការងារ </label>
-                <input type="date" class="form-control" id="" placeholder="2004-02-05" value="2004-02-05">
-              </div>
-              <div class="form-group">
-                <label for="exampleInputPassword1">ឋានន្តរសក្តិ</label>
-                <input type="text" class="form-control" id="exampleInputPassword1" placeholder="ឋានន្តរសក្តិ">
-              </div>
-              <div class="form-group">
-                <label for="disabledTextInput">មុខដំណែង </label>
-                <input type="text" class="form-control" id="disabledTextInput" placeholder="មុខដំណែង">
-              </div>
-    
-              <div class="form-group">
-                <label for="exampleFormControlFile1">ជ្រើសរើសរូបភាព</label>
-                <input type="file" name="image" id="file" style="cursor: pointer;" class="form-control-file"
-                  onchange="loadFile(event)" style="display: none;">
-              </div><br>
-              {{-- <p><img id="output" width="200" /></p> --}}
-              <div class="form-group">
-                <label for="exampleFormControlFile1">ជ្រើសរើសរូបភាព</label>
-                <input type="file" name="image1" id="file" style="cursor: pointer;" class="form-control-file"
-                  onchange="loadFile1(event)" style="display: none;">
-              </div><br>
-             
-    
-              <a href="/">
-                <button type="button" onclick="history.back()" class="btn btn-dark">បោះបង់</button>
-    
-              </a>
-              <button type="submit" class="btn btn-dark">យលព្រម</button>
-    
+  <section class="content">
+    <div class="container-fluid">
+      <div class="card officer-form-card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center">
+            <span class="officer-section-icon"><i class="fas fa-id-card"></i></span>
+            <strong>ព័ត៌មានលម្អិត</strong>
           </div>
-          <div class="col-6">
-            <div class="view_img" name="image" id="file">
-              <img src="/images/userinfo.png" id="output" />
+          <a id="commissionerDemoEditLink" href="{{ route('commissioner.edit', 1) }}" class="btn btn-primary btn-sm" style="border-radius:8px">
+            <i class="fas fa-pencil-alt mr-1"></i> កែប្រែ
+          </a>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-lg-8">
+              <div class="row">
+                <div class="col-md-12 mb-3">
+                  <small class="text-muted d-block">គោត្តនាម និងនាម</small>
+                  <strong class="h5" id="demoName">កេត សាវឿន</strong>
+                </div>
+                <div class="col-md-6 mb-3"><small class="text-muted d-block">ភេទ</small><strong id="demoGender">ប្រុស</strong></div>
+                <div class="col-md-6 mb-3"><small class="text-muted d-block">លេខទូរស័ព្ទ</small><strong id="demoPhone">0908778976</strong></div>
+                <div class="col-md-6 mb-3"><small class="text-muted d-block">ថ្ងៃខែឆ្នាំកំណើត</small><strong id="demoDob">1992</strong></div>
+                <div class="col-md-6 mb-3"><small class="text-muted d-block">ឆ្នាំចូលបម្រើការងារ</small><strong id="demoStart">2004</strong></div>
+                <div class="col-md-6 mb-3"><small class="text-muted d-block">ឋានន្តរសក្តិ</small><strong id="demoLevel">កេត</strong></div>
+                <div class="col-md-6 mb-3"><small class="text-muted d-block">មុខដំណែង</small><strong id="demoPosition">រួចរាល</strong></div>
+              </div>
+
+              <script>
+                $(document).ready(function () {
+                  var params = new URLSearchParams(window.location.search);
+                  var demoIndex = params.get('demo');
+                  var records = JSON.parse(sessionStorage.getItem('demoCommissioners') || '[]');
+                  if (demoIndex === null || !records[parseInt(demoIndex, 10)]) return;
+
+                  var record = records[parseInt(demoIndex, 10)];
+                  $('#demoName').text(record.name || '-');
+                  $('#demoGender').text(record.gender || '-');
+                  $('#demoDob').text(record.dob || '-');
+                  $('#demoStart').text(record.startDate || '-');
+                  $('#demoLevel').text(record.level || '-');
+                  $('#demoPosition').text(record.position || '-');
+                  $('#demoPhone').text(record.phone || '0908778976');
+                  $('#commissionerDemoEditLink').attr('href', '{{ route("commissioner.edit", 1) }}?demo=' + demoIndex);
+                });
+              </script>
             </div>
-            <div class="view_img" name="image1" id="file">
-              <img src="/images/userinfo.png" id="output1" />
+            <div class="col-lg-4">
+              <div class="officer-photo-card">
+                <img src="{{ asset('images/userinfo.png') }}" alt="រូបភាពមន្ត្រី"
+                  style="width:150px;height:150px;border-radius:50%;object-fit:cover">
+                <small class="text-muted mt-3">រូបភាពបុគ្គលិក</small>
+              </div>
             </div>
+          </div>
+          <div class="officer-form-actions">
+            <button type="button" onclick="history.back()" class="btn btn-light officer-cancel-btn">
+              <i class="fas fa-arrow-left mr-1"></i> ត្រឡប់ក្រោយ
+            </button>
           </div>
         </div>
-      </form>
-
       </div>
     </div>
-
-  </div>
-  <script>
-    var loadFile = function(event) {
-      var image = document.getElementById('output');
-      image.src = URL.createObjectURL(event.target.files[0]);
-    };
-    var loadFile1 = function(event) {
-      var image1 = document.getElementById('output1');
-      image1.src = URL.createObjectURL(event.target.files[0]);
-    };
-    </script> 
+  </section>
+</div>

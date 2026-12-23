@@ -6,11 +6,11 @@
        <div class="form-row">
     <div class="col-sm-12">
         <div class="form-group ">
-            <label for="exampleInputEmail1">គោត្តនាម.នាម</label>
-            <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="គោត្តនាម.នាម">
+            <label for="name">គោត្តនាម.នាម</label>
+            <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="គោត្តនាម.នាម">
           </div>
           <div class="form-group ">
-            <label for="exampleInputPassword1">ឋានន្តរសក្តិ</label>
+            <label for="name">ឋានន្តរសក្តិ</label>
             <input type="text" class="form-control" id="exampleInputPassword1" placeholder="ឋានន្តរសក្តិ">
           </div>
           <form class="form-group">

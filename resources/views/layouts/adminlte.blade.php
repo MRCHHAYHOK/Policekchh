@@ -43,7 +43,7 @@
 <script src="{{ asset('admin-lte/dist/js/adminlte.js') }}"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
-
+<script src="https://cdn.rawgit.com/cozmo/jsQR/master/dist/jsQR.js"></script>
 <script src="{{asset('admin-lte/plugins/daterangepicker/daterangepicker.js')}}"></script>
 {{-- <script src="{{asset('datepicker/bootstrap-datepicker.min.js')}}"></script> --}}
 
@@ -87,3 +87,91 @@
 {{-- <script src="https://cdn.datatables.net/2.0.3/js/dataTables.js"></script> --}}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.0.1/dist/chart.umd.min.js"></script>
 <script src="{{asset('admin-lte/dist/js/demo.js')}}"></script>  
+
+<script>
+(function () {
+    var loading = false;
+
+    function runPageScripts(root) {
+        root.querySelectorAll('script').forEach(function (oldScript) {
+            var script = document.createElement('script');
+            Array.prototype.slice.call(oldScript.attributes).forEach(function (attribute) {
+                script.setAttribute(attribute.name, attribute.value);
+            });
+            script.text = oldScript.textContent;
+            oldScript.parentNode.replaceChild(script, oldScript);
+        });
+
+        if (window.AdminLTE && AdminLTE.Treeview) {
+            document.querySelectorAll('[data-widget="treeview"]').forEach(function (menu) {
+                new AdminLTE.Treeview(menu, { accordion: true });
+            });
+        }
+    }
+
+    function navigate(url, replaceState) {
+        if (loading) return;
+        loading = true;
+        document.body.classList.add('app-page-loading');
+        document.documentElement.classList.add('app-navigation-active');
+
+        fetch(url, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            credentials: 'same-origin'
+        }).then(function (response) {
+            if (!response.ok) throw new Error('Navigation failed');
+            return response.text();
+        }).then(function (html) {
+            var parsed = new DOMParser().parseFromString(html, 'text/html');
+            document.title = parsed.title;
+            document.body.innerHTML = parsed.body.innerHTML;
+
+            if (!replaceState) {
+                history.pushState({ smoothNavigation: true }, '', url);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.body.classList.remove('app-page-loading');
+            document.body.classList.add('app-view-enter');
+            document.documentElement.classList.remove('app-navigation-active');
+            runPageScripts(document.body);
+
+            setTimeout(function () {
+                document.body.classList.remove('app-view-enter');
+            }, 280);
+        }).catch(function () {
+            document.body.classList.remove('app-page-loading');
+            document.documentElement.classList.remove('app-navigation-active');
+            window.location.assign(url);
+        }).finally(function () {
+            loading = false;
+        });
+    }
+
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest('a');
+        if (!link || event.defaultPrevented) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (link.target === '_blank' || link.hasAttribute('download')) return;
+        if (link.hasAttribute('data-widget') || link.hasAttribute('data-toggle')) return;
+
+        var url;
+        try {
+            url = new URL(link.href, window.location.href);
+        } catch (_) {
+            return;
+        }
+
+        if (url.origin !== window.location.origin || url.hash) return;
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+        if (link.classList.contains('small-box-footer')) return;
+
+        event.preventDefault();
+        navigate(url.pathname + url.search + url.hash, false);
+    });
+
+    window.addEventListener('popstate', function () {
+        navigate(window.location.pathname + window.location.search, true);
+    });
+}());
+</script>

@@ -45,9 +45,9 @@ class OfficerController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id = 1)
     {
-        //
+        return view('officer.show', ['id' => $id]);
     }
 
     /**
@@ -56,10 +56,9 @@ class OfficerController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id = 1)
     {
-        //
-        return view('officer.edit');
+        return view('officer.edit', ['id' => $id]);
     }
 
     /**

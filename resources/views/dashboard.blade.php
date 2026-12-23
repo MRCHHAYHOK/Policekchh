@@ -1,333 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="km">
 <head>
+    @include('layouts.adminlte')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>ទំព័រដើម</title>
-    {{-- @extends('layouts.master') --}}
-@extends('layouts.adminlte')
-
 </head>
-
-<body class="sidebar-mini layout-fixed" style="height: auto;">
+<body class="sidebar-mini layout-fixed">
     <div class="wrapper">
+        @include('layouts.header')
+        @include('layouts.sidebar')
 
-    @include('layouts.header')
-    @include('layouts.sidebar')
-   
-    <div class="content-wrapper" style="min-height: 185px;">
-    {{-- <div class="content-header">
-    <div class="container-fluid">
-    <div class="row mb-2">
-    <div class="col-sm-6">
-    <h1 class="m-0">Dashboard</h1>
-    </div>
-    <div class="col-sm-6">
-    <ol class="breadcrumb float-sm-right">
-    <li class="breadcrumb-item"><a href="/">Home</a></li>
-    <li class="breadcrumb-item active">Dashboard v1</li>
-    </ol>
-    </div>
-    </div>
-    </div>
-    </div>
-     --}}
-    
-    <section class="content"><br>
-    <div class="container-fluid">
-    
-    <div class="row">
-    <div class="col-lg-3 col-6">
-    
-    <div class="small-box bg-info">
-    <div class="inner">
-    <h3>150</h3>
-    <pb>ប្រចាំខែ</p>
-    </div>
-    <div class="icon">
-    <i class="ion ion-bag"></i>
-    </div>
-    <a href="#" class="small-box-footer">មើលលម្អិត <i class="fas fa-arrow-circle-right"></i></a>
-    </div>
-    </div>
-    
-    <div class="col-lg-3 col-6">
-    
-    <div class="small-box bg-success">
-    <div class="inner">
-    <h3>53<sup style="font-size: 20px">%</sup></h3>
-    <p>ប្រចាំឆ្នាំ</p>
-    </div>
-    <div class="icon">
-    <i class="ion ion-stats-bars"></i>
-    </div>
-    <a href="#" class="small-box-footer">មើលលម្អិត <i class="fas fa-arrow-circle-right"></i></a>
-    </div>
-    </div>
-    
-    <div class="col-lg-3 col-6">
-    
-    <div class="small-box bg-dark">
-    <div class="inner">
-    <h3>44</h3>
-    <p>ស្ថាប័ន្ថ</p>
-    </div>
-    <div class="icon">
-    <i class="ion ion-person-add"></i>
-    </div>
-    <a href="#" class="small-box-footer">មើលលម្អិត <i class="fas fa-arrow-circle-right"></i></a>
-    </div>
-    </div>
-    
-    <div class="col-lg-3 col-6">
-    
-    <div class="small-box bg-danger">
-    <div class="inner">
-    <h3>65</h3>
-    <p>សរុបផែនគ្រប់គ្រងធនធានមនុស្ស</p>
-    </div>
-    <div class="icon">
-    <i class="ion ion-pie-graph"></i>
-    </div>
-    <a href="#" class="small-box-footer">មើលលម្អិត <i class="fas fa-arrow-circle-right"></i></a>
-    </div>
-    </div>
-    
-    </div>
-    
-    
-    </div>
+        <div class="content-wrapper commissioner-page">
+            <div class="content-header">
+                <div class="container-fluid">
+                    <h1 class="m-0 commissioner-title">ផ្ទាំងព័ត៌មាន</h1>
+                    <div class="commissioner-subtitle mt-1">សេចក្តីសង្ខេបការគ្រប់គ្រងបុគ្គលិក</div>
+                </div>
+            </div>
 
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 col-12">
+                            <a href="{{ route('commissioner.index') }}" class="dashboard-stat-card dashboard-blue">
+                                <span class="dashboard-stat-icon"><i class="fas fa-user-tie"></i></span>
+                                <div><small>ថ្នាក់ស្នងការ</small><strong>150</strong></div>
+                                <i class="fas fa-chevron-right dashboard-stat-arrow"></i>
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-12">
+                            <a href="{{ route('officer.index') }}" class="dashboard-stat-card dashboard-green">
+                                <span class="dashboard-stat-icon"><i class="fas fa-users"></i></span>
+                                <div><small>ការិយាល័យបុគ្គលិក</small><strong>53</strong></div>
+                                <i class="fas fa-chevron-right dashboard-stat-arrow"></i>
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-12">
+                            <a href="{{ route('administration.index') }}" class="dashboard-stat-card dashboard-cyan">
+                                <span class="dashboard-stat-icon"><i class="fas fa-sitemap"></i></span>
+                                <div><small>រដ្ឋបាលសរុប</small><strong>44</strong></div>
+                                <i class="fas fa-chevron-right dashboard-stat-arrow"></i>
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-12">
+                            <a href="#" class="dashboard-stat-card dashboard-red">
+                                <span class="dashboard-stat-icon"><i class="fas fa-chart-pie"></i></span>
+                                <div><small>សរុបធនធានមនុស្ស</small><strong>65</strong></div>
+                                <i class="fas fa-chevron-right dashboard-stat-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-lg-8">
+                            <div class="card commissioner-card">
+                                <div class="card-header d-flex align-items-center">
+                                    <strong>របាយការណ៍ប្រចាំខែ</strong>
+                                </div>
+                                <div class="card-body">
+                                    <div class="dashboard-progress-item">
+                                        <div class="d-flex justify-content-between"><span>ថ្នាក់ស្នងការ</span><strong>150</strong></div>
+                                        <div class="progress"><div class="progress-bar bg-primary" style="width:78%"></div></div>
+                                    </div>
+                                    <div class="dashboard-progress-item">
+                                        <div class="d-flex justify-content-between"><span>ការិយាល័យបុគ្គលិក</span><strong>53</strong></div>
+                                        <div class="progress"><div class="progress-bar bg-success" style="width:55%"></div></div>
+                                    </div>
+                                    <div class="dashboard-progress-item">
+                                        <div class="d-flex justify-content-between"><span>រដ្ឋបាលសរុប</span><strong>44</strong></div>
+                                        <div class="progress"><div class="progress-bar bg-info" style="width:46%"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card commissioner-card">
+                                <div class="card-header"><strong>សកម្មភាពរហ័ស</strong></div>
+                                <div class="card-body dashboard-actions">
+                                    <a href="{{ route('commissioner.create') }}"><i class="fas fa-user-plus"></i><span>បញ្ចូលស្នងការ</span></a>
+                                    <a href="{{ route('officer.create') }}"><i class="fas fa-users"></i><span>បញ្ចូលបុគ្គលិក</span></a>
+                                    <a href="{{ route('administration.index') }}"><i class="fas fa-qrcode"></i><span>ស្កែន QR</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
     </div>
-    
-    </section>
-    
-    </div>
-    
-    </div>
-    
-    </div>
-    
-  @include('layouts.footer')
-   
-    
-    
+</body>
 </html>
-
-{{-- @include('layouts.header') --}}
-<!-- <div class="container"><br>
-
-    <u class="tab">
-        <li>
-          <a href="#">
-            <div class="icon">
-                <div class="con_img">
-                    <img src="/images/1.png" alt="">
-                </div>
-            </div>
-            <div class="text">
-              <span data-text="Home">Home</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <div class="icon">
-                <div class="con_img">
-                    <img src="/images/2.png" alt="">
-                </div>
-            </div>
-            <div class="text">
-              <span data-text="Profile">Profile</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <div class="icon">
-                <div class="con_img">
-                    <img src="/images/3.png" alt="">
-                </div>
-            </div>
-            <div class="text">
-              <span data-text="Photos">Photos</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <div class="icon">
-                <div class="con_img">
-                    <img src="/images/4.png" alt="">
-
-                </div>
-            </div>
-            <div class="text">
-              <span data-text="Videos">Videos</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <div class="icon">
-                <div class="con_img">
-                    <img src="/images/5.png" alt="">
-                </div>
-            </div>
-            <div class="text">
-              <span data-text="Settings">Settings</span>
-            </div>
-          </a>
-        </li>
-      </u>
-</div> -->
-
-<!-- <div class="container"><br><br>
-    <div class="row">
-        <div class="col-3 ">
-            <div class="card-wrap">
-                <div class="card-header one">
-                    <div class="con_img">
-                        <img src="/images/1.png" alt="">
-                    </div>
-                </div>
-                <div class="card-content">
-                    <h1 class="card-title">Title</h1>
-                    <p class="card-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-                    <button class="card-btn one">One</button>
-                </div>
-            </div>
-        </div>
-        <div class="col-3">
-            <div class="card-wrap">
-                <div class="card-header two">
-                    <div class="con_img">
-                        <img src="/images/2.png" alt="">
-                    </div>
-                </div>
-                <div class="card-content">
-                    <h1 class="card-title">Title</h1>
-                    <p class="card-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-                    <button class="card-btn two">Two</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-3">
-            <div class="card-wrap">
-                <div class="card-header three">
-                    <div class="con_img">
-                        <img src="/images/3.png" alt="">
-                    </div>
-                </div>
-                <div class="card-content">
-                    <h1 class="card-title">Title</h1>
-                    <p class="card-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-                    <button class="card-btn three">Three</button>
-                </div>
-            </div>
-        </div>
-        <div class="col-3">
-            <div class="card-wrap">
-                <div class="card-header four">
-                    <div class="con_img">
-                        <img src="/images/4.png" alt="">
-                    </div>
-                </div>
-                <div class="card-content">
-                    <h1 class="card-title">Title</h1>
-                    <p class="card-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-                    <button class="card-btn four">Four</button>
-                </div>
-            </div>
-        </div>
-    </div><br><br>
-
-    <h4>Simple CSS Bar Chart</h4>
-    <div class="row ">
-        <div class="col-6 ">
-            <table
-                class="charts-css column show-heading show-labels show-primary-axis show-4-secondary-axes show-data-axes data-spacing-15 hide-data">
-
-                <caption> Chart Heading </caption>
-
-                <thead>
-                    <tr>
-                        <th scope="col"> Year </th>
-                        <th scope="col"> Value </th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <th> 2016 </th>
-                        <td style="--size: calc( 20 / 100 );"> 20 </td>
-                    </tr>
-                    <tr>
-                        <th> 2017 </th>
-                        <td style="--size: calc( 40 / 100 );"> 40 </td>
-                    </tr>
-                    <tr>
-                        <th> 2018 </th>
-                        <td style="--size: calc( 60 / 100 );"> 60 </td>
-                    </tr>
-                    <tr>
-                        <th> 2019 </th>
-                        <td style="--size: calc( 80 / 100 );"> 80 </td>
-                    </tr>
-                    <tr>
-                        <th> 2020 </th>
-                        <td style="--size: calc( 100 / 100 );"> 100 </td>
-                    </tr>
-                </tbody>
-
-            </table>
-
-
-        </div>
-        <div class="col-6 ">
-            <table
-                class="charts-css column show-heading show-labels show-primary-axis show-4-secondary-axes show-data-axes data-spacing-15 hide-data">
-
-                <caption> Chart Heading </caption>
-
-                <thead>
-                    <tr>
-                        <th scope="col"> Year </th>
-                        <th scope="col"> Value </th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <th> 2016 </th>
-                        <td style="--size: calc( 20 / 100 );"> 20 </td>
-                    </tr>
-                    <tr>
-                        <th> 2017 </th>
-                        <td style="--size: calc( 40 / 100 );"> 40 </td>
-                    </tr>
-                    <tr>
-                        <th> 2018 </th>
-                        <td style="--size: calc( 60 / 100 );"> 60 </td>
-                    </tr>
-                    <tr>
-                        <th> 2019 </th>
-                        <td style="--size: calc( 80 / 100 );"> 80 </td>
-                    </tr>
-                    <tr>
-                        <th> 2020 </th>
-                        <td style="--size: calc( 100 / 100 );"> 100 </td>
-                    </tr>
-                </tbody>
-
-            </table>
-
-
-        </div>
-    </div>
-</div> -->
-{{-- @include('layouts.footer') --}}
-
-
